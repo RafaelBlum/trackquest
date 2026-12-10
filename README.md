@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="Assets/img/Logo-trackQuest.png" alt="TrackQuest Logo" width="280">
+  <img src="Assets/img/logo-track.png" alt="TrackQuest Logo" width="380">
 </p>
-
-<h1 align="center">🎮 TrackQuest</h1>
 
 <p align="center">
   <b>Overlay de conquistas do RetroAchievements para OBS Studio.</b>
