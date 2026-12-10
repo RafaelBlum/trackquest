@@ -453,12 +453,25 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;
 #bubbles{--bbc:#7df9ff}
 #bubbles[data-bc=rosa]{--bbc:#ff5ad9}#bubbles[data-bc=verde]{--bbc:#5dff9a}#bubbles[data-bc=dourado]{--bbc:#ffd54a}
 #bubbles[data-bc=vermelho]{--bbc:#ff4d4d}#bubbles[data-bc=branco]{--bbc:#ffffff}
-.bb{position:absolute;left:0;top:0;box-sizing:border-box;border-radius:50%;overflow:hidden;background:#111;
-  border:2px solid var(--bbc);will-change:transform}
-.bb img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-#bubbles[data-bd=none] .bb{border-color:transparent}
-#bubbles[data-bd=thick] .bb{border-width:5px}
-#bubbles[data-bd=neon] .bb{border-width:3px;box-shadow:0 0 10px var(--bbc),0 0 22px var(--bbc)}
+.bb{position:absolute;left:0;top:0;will-change:transform}
+.bp{width:100%;height:100%}
+.bi{position:relative;width:100%;height:100%;background:var(--bbc)}
+.bi img,.bi .bf{position:absolute;inset:var(--bw);width:calc(100% - 2 * var(--bw));height:calc(100% - 2 * var(--bw));
+  object-fit:cover;image-rendering:pixelated;clip-path:inherit}
+#bubbles{--bw:2px}
+#bubbles[data-bd=none]{--bw:0px}
+#bubbles[data-bd=thick]{--bw:5px}
+#bubbles[data-bd=neon]{--bw:3px;filter:drop-shadow(0 0 6px var(--bbc))}
+#bubbles[data-spin=on] .bi{animation:bspin var(--sp,4s) linear infinite}
+@keyframes bspin{to{transform:rotate(360deg)}}
+/* final do efeito: estourar ou encolher */
+.bb.popping .bp{animation:bpop .45s ease-in forwards;animation-delay:var(--pd,0s)}
+@keyframes bpop{0%{transform:scale(1);opacity:1}35%{transform:scale(1.35);opacity:1}100%{transform:scale(0);opacity:0}}
+.bb.popping::after{content:"";position:absolute;inset:-6%;border:3px solid var(--bbc);border-radius:50%;opacity:0;
+  animation:bring .5s ease-out forwards;animation-delay:calc(var(--pd,0s) + .12s)}
+@keyframes bring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
+.bb.shrinking .bp{animation:bshrink .6s ease-in forwards;animation-delay:var(--pd,0s)}
+@keyframes bshrink{to{transform:scale(0)}}
 
 /* ---------- menu em abas dentro da barra (abre para baixo) ---------- */
 .b-help{cursor:move}
@@ -474,3 +487,191 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;
 #b-panel .w-row input{font-size:15px;width:190px}
 #b-panel .w-num input{width:70px}
 #b-panel .w-note{font-size:14px}
+
+/* ================= TrackQuest 1.3 ================= */
+/* ---------- painel de dados: estilos do contador "0/18 conquistas  0%" ---------- */
+#bartxt{display:none}
+#progress[data-pst=selos] .meta{justify-content:flex-start;align-items:center;gap:10px}
+#progress[data-pst=selos] #pcount{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid var(--pa)}
+#progress[data-pst=selos] #pnum{font-size:15px}
+#progress[data-pst=selos] #ptot{font-size:12px}
+#progress[data-pst=selos] #ppct{padding:6px 12px;border-radius:999px;background:var(--pp);color:#14122b;text-shadow:none;font-size:12px}
+#progress[data-pst=anel] .meta{align-items:center;margin-top:4px}
+#progress[data-pst=anel] #ppct{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  width:56px;height:56px;border-radius:50%;font-size:11px;color:#fff;text-shadow:none;
+  background:conic-gradient(var(--pp) calc(var(--pv,0) * 1%),rgba(255,255,255,.18) 0)}
+#progress[data-pst=anel] #ppct::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(10,12,28,.92);z-index:-1}
+#progress[data-pst=barra] .meta{display:none}
+#progress[data-pst=barra] .bar{height:26px;border-radius:13px}
+#progress[data-pst=barra] .bar i{border-radius:13px}
+#progress[data-pst=barra] #bartxt{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#progress[data-pst=placar] #pcount{padding:6px 14px;border-radius:8px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px var(--pa),0 0 14px var(--pgs)}
+#progress[data-pst=placar] #pnum{font-size:30px}
+
+/* ---------- ícone do jogo: tamanho e efeitos ---------- */
+#progress{--icon:92px}
+.icon{width:var(--icon);height:var(--icon)}
+#progress[data-ieff=float] .icon{animation:ifloat 3s ease-in-out infinite}
+@keyframes ifloat{50%{transform:translateY(-5px)}}
+#progress[data-ieff=shake] .icon{animation:ishake 2.4s ease-in-out infinite}
+@keyframes ishake{0%,60%,100%{transform:none}70%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+#progress[data-ieff=pulse] .icon{animation:izoom 1.6s ease-in-out infinite}
+@keyframes izoom{50%{transform:scale(1.07)}}
+#progress[data-ieff=shine] .icon::after{content:"";position:absolute;inset:0;z-index:2;transform:translateX(-120%);
+  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);animation:ishine 2.6s ease-in-out infinite}
+@keyframes ishine{60%,100%{transform:translateX(120%)}}
+
+/* ---------- painel de conquistas: viewport + grade interna (para a rolagem contínua) e efeitos ---------- */
+#g-cells{display:block;max-height:var(--gmax);overflow:hidden}
+#g-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--gsz),1fr));gap:var(--ggap);will-change:transform}
+#grid{--gdur:4s}
+#grid[data-gfxb=wave] .g-cell{animation:gwave var(--gdur) ease-in-out infinite;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes gwave{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+#grid[data-gfxb=float] .g-cell.on{animation:gfloat var(--gdur) ease-in-out infinite;animation-delay:calc(var(--i,0) * 120ms)}
+@keyframes gfloat{50%{transform:translateY(-4px) rotate(2deg)}}
+#grid[data-gfxb=shine] .g-cell.on img{animation:gshine var(--gdur) linear infinite;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes gshine{0%,70%,100%{filter:none}85%{filter:brightness(1.8) saturate(1.3)}}
+.g-cell.bump{animation:gbump .6s ease-out !important}
+
+/* ---------- seletor de cores ---------- */
+.w-swatch{width:34px;height:30px;padding:0;border:2px solid #fff;border-radius:6px;cursor:pointer}
+.w-pal{flex-basis:100%;display:flex;flex-direction:column;gap:10px;padding:12px;background:#12142c;border:1px solid #3a3f58;border-radius:10px}
+.w-sw{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.w-sw1{height:26px;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:6px;cursor:pointer}
+.w-sw1:hover{outline:2px solid #fff}
+.w-sl{display:flex;align-items:center;gap:10px;font-size:14px;color:#b8c0dc}
+.w-sl span{width:84px}
+.w-sl input[type=range]{flex:1;height:14px;padding:0;border:0;border-radius:7px;-webkit-appearance:none;appearance:none;outline:none}
+.w-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #14122b;cursor:pointer}
+
+/* ---------- confirmação de "Restaurar tudo" ---------- */
+#confirm{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#confirm.on{display:flex}
+.cf-box{width:520px;max-width:90vw;padding:22px 24px;background:#1b1e2b;border:2px solid #ffe14d;border-radius:14px;
+  box-shadow:0 14px 40px rgba(0,0,0,.6);color:#e9ecf5;font:500 17px 'Chakra Petch',sans-serif;transform:scale(calc(1.2 * var(--ui,1)))}
+.cf-title{margin-bottom:8px;font-size:22px;font-weight:700;color:#ffe14d}
+.cf-text{margin-bottom:18px;line-height:1.45;color:#cdd3ea}
+.cf-btns{display:flex;gap:12px}
+
+/* ---------- seções do menu que abrem e fecham ---------- */
+button.w-tag{border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif}
+.w-tag::before{content:"▾ "}
+.w-sec.closed .w-tag::before{content:"▸ "}
+.w-in{display:flex;flex-direction:column;gap:10px}
+.w-sec.closed .w-in{display:none}
+.w-sec.closed{padding-top:14px;padding-bottom:6px}
+
+/* ---------- PNG próprio sem fundo: aparece só a imagem, sem recorte nem borda ---------- */
+.bi.plain{background:transparent}
+.bi.plain img{inset:0;width:100%;height:100%;object-fit:contain;clip-path:none}
+
+/* ---------- conquistas não oficiais ---------- */
+#o-unoff{color:#ffb74d;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.g-cell.unoff{border-style:dashed}
+.g-cell.unoff::after{content:"✱";position:absolute;right:2px;top:-2px;z-index:3;font-size:12px;color:#ffb74d;text-shadow:0 1px 2px #000}
+.pk-ex{display:flex;flex-direction:column;gap:6px;flex:none}
+.pk-ex .chip{font-size:13px;padding:4px 10px}
+
+/* ================= TrackQuest 1.6 ================= */
+/* ---------- painel de dados: mais estilos do contador e botões para esconder barra e descrição ---------- */
+#progress[data-pbar=off] .bar{display:none}
+#progress[data-pstate=off] #gstate{display:none}
+#progress[data-pst=numeros] .bar,#progress[data-pst=caixas] .bar,#progress[data-pst=neongrande] .bar,
+#progress[data-pst=numeros] #gstate,#progress[data-pst=caixas] #gstate,#progress[data-pst=neongrande] #gstate{display:none}
+#progress[data-pst=numeros] .meta,#progress[data-pst=caixas] .meta,#progress[data-pst=neongrande] .meta{margin-top:6px;align-items:center;gap:14px}
+#progress[data-pst=numeros] #pnum{font-size:46px}
+#progress[data-pst=numeros] #ptot{font-size:17px}
+#progress[data-pst=numeros] #ppct{font-size:32px}
+#progress[data-pst=caixas] #pcount,#progress[data-pst=caixas] #ppct{padding:8px 16px;border-radius:12px;background:rgba(0,0,0,.42)}
+#progress[data-pst=caixas] #pcount{box-shadow:inset 0 0 0 2px var(--pa)}
+#progress[data-pst=caixas] #ppct{box-shadow:inset 0 0 0 2px var(--pp);font-size:30px}
+#progress[data-pst=caixas] #pnum{font-size:38px}
+#progress[data-pst=neongrande] #pnum{font-size:52px;text-shadow:0 0 8px var(--pn),0 0 22px var(--pn),0 0 44px var(--pn);animation:nflick 3.2s ease-in-out infinite}
+#progress[data-pst=neongrande] #ptot{font-size:16px}
+#progress[data-pst=neongrande] #ppct{font-size:36px;text-shadow:0 0 10px var(--pp),0 0 28px var(--pp)}
+@keyframes nflick{0%,100%{opacity:1}92%{opacity:1}94%{opacity:.82}96%{opacity:1}98%{opacity:.9}}
+
+/* ---------- objetivo: só a faixa (sem os dados da conquista) e campo de texto maior ---------- */
+#objective[data-odata=off] .o-top{display:none}
+#objective[data-odata=off] .o-strip{border-radius:var(--orad)}
+.w-row input.w-wide{flex:1 1 100%;width:100%;padding:10px 12px;font-size:17px}
+.w-notehead{font-weight:700;font-size:14px;color:#ffe14d}
+
+/* ---------- aba Efeitos: título estilizado ---------- */
+.fx-title{padding:4px 0 2px;text-align:center}
+.fx-title b{display:block;font-size:24px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  background:linear-gradient(90deg,#ffd54a,#ff5ad9,#7df9ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 8px rgba(255,90,217,.45))}
+.fx-title b::before,.fx-title b::after{content:"✦";margin:0 10px;color:#ffd54a;-webkit-text-fill-color:#ffd54a}
+.fx-title span{display:block;margin-top:4px;font-size:14px;color:#9aa3c0}
+.fx-title::after{content:"";display:block;height:2px;margin-top:10px;background:linear-gradient(90deg,transparent,#7df9ff,#ff5ad9,transparent)}
+
+/* ---------- GIF no meio da tela ao masterizar ---------- */
+#mgif{position:fixed;left:50%;top:50%;width:360px;z-index:35;display:none;pointer-events:none;
+  transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center}
+#mgif.placed{transform:scale(var(--s,1));transform-origin:top left}
+#mgif.show{display:block}
+#mgif.out{opacity:0;transition:opacity .5s}
+#mgif img{display:block;width:100%;height:auto}
+#mgif.empty::before{content:"GIF aqui: arraste e redimensione";display:flex;align-items:center;justify-content:center;height:120px;
+  background:rgba(0,0,0,.4);border-radius:10px;color:#fff;font-weight:700;font-size:15px}
+#mgif.show[data-in=zoom] img{animation:mzoom .6s cubic-bezier(.2,1.4,.3,1)}
+@keyframes mzoom{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+#mgif.show[data-in=pop] img{animation:mpop .7s cubic-bezier(.3,1.6,.4,1)}
+@keyframes mpop{0%{transform:scale(0) rotate(-12deg)}60%{transform:scale(1.15) rotate(4deg)}100%{transform:none}}
+#mgif.show[data-in=fade] img{animation:mfade .6s ease-out}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+.editing #mgif.show{pointer-events:auto;outline:2px dashed #fff;outline-offset:4px;cursor:move;user-select:none;touch-action:none}
+
+/* ================= TrackQuest 1.7 ================= */
+/* alerta de masterização acima de todos os efeitos */
+#mastery{z-index:45}
+#bubbles{z-index:30}
+
+/* painel de dados: um botão esconde barra e descrição; fontes próprias (0 = automático) */
+#progress[data-pbar=off] #gstate{display:none}
+#progress[data-ptt] #gtitle{font-size:var(--ptpx) !important}
+#progress[data-pcn] #pnum{font-size:var(--pnpx) !important}
+#progress[data-pct] #ptot{font-size:var(--ptotpx) !important}
+#progress[data-pcp] #ppct{font-size:var(--ppctpx) !important}
+#progress[data-ptwrap=wrap] #gtitle{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1}
+
+/* GIF no meio da tela: largura e posições prontas */
+#mgif{width:var(--gifw,360px)}
+#mgif[data-gpos=top]{top:5%;transform:translate(-50%,0) scale(var(--s,1));transform-origin:top center}
+#mgif[data-gpos=bottom]{top:auto;bottom:5%;transform:translate(-50%,0) scale(var(--s,1));transform-origin:bottom center}
+#mgif[data-gpos=left]{left:3%;transform:translate(0,-50%) scale(var(--s,1));transform-origin:left center}
+#mgif[data-gpos=right]{left:auto;right:3%;transform:translate(0,-50%) scale(var(--s,1));transform-origin:right center}
+#mgif[data-gpos=tl]{left:3%;top:4%;transform:scale(var(--s,1));transform-origin:top left}
+#mgif[data-gpos=tr]{left:auto;right:3%;top:4%;transform:scale(var(--s,1));transform-origin:top right}
+#mgif[data-gpos=bl]{left:3%;top:auto;bottom:4%;transform:scale(var(--s,1));transform-origin:bottom left}
+#mgif[data-gpos=br]{left:auto;right:3%;top:auto;bottom:4%;transform:scale(var(--s,1));transform-origin:bottom right}
+#mgif.placed{transform:scale(var(--s,1)) !important;transform-origin:top left !important}
+
+/* cor das imagens das bolinhas */
+#bubbles[data-bf=gray] .bi img{filter:grayscale(1)}
+#bubbles[data-bf=sepia] .bi img{filter:sepia(1)}
+#bubbles[data-bf=sat] .bi img{filter:saturate(2.2) contrast(1.1)}
+
+/* flash na tela */
+#mflash{position:fixed;inset:0;z-index:25;pointer-events:none;opacity:0}
+#mflash[data-c=white]{background:#fff}#mflash[data-c=gold]{background:#ffd54a}
+#mflash[data-c=cyan]{background:#7df9ff}#mflash[data-c=pink]{background:#ff5ad9}
+#mflash.go{animation:mflash .9s ease-out}
+@keyframes mflash{0%{opacity:.85}100%{opacity:0}}
+
+/* texto grande ao masterizar */
+#mtext{position:fixed;left:50%;top:14%;z-index:36;display:none;pointer-events:none;white-space:nowrap;text-align:center;
+  transform:translate(-50%,0) scale(var(--s,1));transform-origin:top center}
+#mtext.placed{transform:scale(var(--s,1)) !important;transform-origin:top left !important}
+#mtext.show{display:block}
+#mtext.out{opacity:0;transition:opacity .5s}
+#mtext-t{display:inline-block;font:700 var(--txsz,90px)/1.05 'Chakra Petch',sans-serif;letter-spacing:2px;text-transform:uppercase;
+  color:var(--txc,#ffd54a);-webkit-text-stroke:2px rgba(0,0,0,.55);text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 24px var(--txc,#ffd54a)}
+#mtext.show[data-in=zoom] #mtext-t{animation:mzoom .6s cubic-bezier(.2,1.4,.3,1)}
+#mtext.show[data-in=pop] #mtext-t{animation:mpop .7s cubic-bezier(.3,1.6,.4,1)}
+#mtext.show[data-in=fade] #mtext-t{animation:mfade .6s ease-out}
+#mtext.show[data-in=glow] #mtext-t{animation:tglow 1.4s ease-in-out infinite}
+@keyframes tglow{50%{text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 50px var(--txc,#ffd54a),0 0 90px var(--txc,#ffd54a)}}
+.editing #mtext.show{pointer-events:auto;outline:2px dashed #fff;outline-offset:4px;cursor:move;user-select:none;touch-action:none}
