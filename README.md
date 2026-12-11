@@ -15,17 +15,20 @@ Acompanhe suas conquistas, progresso, grade de badges, objetivos e efeitos de ma
 
 ---
 
-## ✨ Funcionalidades
+## ✨ 6 Funcionalidades
+Menu Geral, Alerta, Painel de dados, Objetivo, Conquistas e Efeitos (com escala ajustável do menu e seletor visual de cores).
 
-- **🏆 Alerta de conquista** — pop-up animado com badge, título, descrição, jogo, pontos, modo (Hardcore/Softcore) e barra de tempo
-- **⭐ Banner e efeitos de masterização** — ao completar 100% hardcore, exibe banner especial com tempo de execução/masterização e dispara chuva de bolinhas/badges com física real, GIF central ou caindo, flash na tela e texto grande customizável
-- **📊 Painel de progresso** — card fixo com ícone do jogo (com luz e animações), barra de progresso (softcore/hardcore), 8 estilos de contador, Rich Presence e tempo jogado gravado pelo RA
-- **🧩 Grade de badges** — painel visual com todas as conquistas do jogo, efeitos contínuos (rolagem, onda, flutuar, brilho), animação de cabeçada com personagem ao desbloquear e suporte a conquistas não oficiais
-- **🎯 Painel de objetivo** — fila de conquistas para focar em live, com avanço automático, faixa de texto rolante personalizável e tradução automática em 6 idiomas
-- **🎨 Menu com 6 abas** — Geral, Alerta, Painel de dados, Objetivo, Conquistas e Efeitos (com escala ajustável do menu e seletor visual de cores)
-- **✨ Efeitos de borda** — Neon, Pulsar e Luz circulando com 6 cores à escolha
-- **🔊 Sons customizáveis** — envie arquivos pelo menu (salvos no IndexedDB), coloque na pasta `Assets/sound/` ou use o beep retrô embutido
-- **🧲 Ímã inteligente** — painéis (alerta, progresso, objetivo, grade, GIF e texto de masterização) grudam nas bordas da tela e entre si ao arrastar (segure `Alt` para soltar)
+- ** Alerta de conquista** — Alerta da conquista customizável, efeitos de transição, badge da conquista, título, descrição, pontos e barra de tempo.
+
+- ** Alerta de masterização** — ao completar 100% hardcore, exibe alerta especial com tempo de execução. Dispara efeitos customizaveis de chuva de badges do jogo com física real, flash na tela, adição de GIF tanto no efeito, quando em algum local da tela (podendo customizar as dimesões). 
+
+- ** Painel de progresso** — card fixo com ícone do jogo (com luz e animações), barra de progresso (softcore/hardcore), 8 estilos de contador, Rich Presence e tempo jogado.
+
+- ** Grade de conquistas** — painel visual com todas as conquistas do jogo, efeitos contínuos (rolagem, onda, flutuar, brilho), animação de cabeçada com personagem ao desbloquear e suporte a conquistas não oficiais.
+
+- ** Painel de objetivo** — fila de conquistas para focar em live, com avanço automático, faixa de texto rolante personalizável e tradução automática em 6 idiomas.
+
+- ** Sons customizáveis** — Pode customizar sons de conquistas e de masterização.
 
 ---
 
